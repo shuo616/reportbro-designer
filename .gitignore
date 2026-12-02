@@ -69,3 +69,5 @@ typings/
 demos/temp/
 
 .DS_Store
+build.sh
+Dockerfile
