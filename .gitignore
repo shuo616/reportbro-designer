@@ -72,3 +72,4 @@ demos/temp/
 build.sh
 Dockerfile
 deploy/
+.dockerignore
