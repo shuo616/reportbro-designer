@@ -11,13 +11,14 @@ const initialize = (options, report = null) => {
     return rb;
 };
 const emptyOptions = {styles: [], parameters: [], docElements: [], watermarks: []};
-const loadFromApi = (lang, project, key, id, adminMode) => {
+const loadFromApi = (lang, project, key, id, adminMode, token) => {
     fetchTemplate(id).then((response) => {
         let rb;
         if (response.data) {
             const report = response.data.report;
             const reportBroOptions = {
                 reportServerUrl: `${baseURL}/report/run`,
+                reportServerHeaders: {Authorization: `Bearer ${token}`},
                 menuShowButtonLabels: true,
                 adminMode,
                 additionalFonts: [
@@ -67,7 +68,7 @@ const loadFromStorage = (lang) => {
     let reportBroOptions = {};
     try {
         reportBroOptions = {
-            reportServerUrl: `${baseURL}/report/run`,
+            reportServerUrl: `/api/report/run`,
             menuShowButtonLabels: true,
             adminMode: true,
             additionalFonts: [
@@ -94,9 +95,10 @@ const loadFromStorage = (lang) => {
     const id = url.searchParams.get('id');
     const key = url.searchParams.get('key');
     const lang = url.searchParams.get('lang');
+    const token = url.searchParams.get('token');
     const adminMode = url.searchParams.get('mode') === 'admin';
     if (project && (key || id)) {
-        loadFromApi(lang, project, key, id, adminMode);
+        loadFromApi(lang, project, key, id, adminMode, token);
     } else {
         loadFromStorage(lang);
     }
