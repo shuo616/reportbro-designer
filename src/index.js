@@ -11,13 +11,18 @@ const initialize = (options, report = null) => {
     return rb;
 };
 const emptyOptions = {styles: [], parameters: [], docElements: [], watermarks: []};
-const loadFromApi = (lang, project, key, id, adminMode, token) => {
-    fetchTemplate(id, {Authorization: `Bearer ${token}`}).then((response) => {
+const loadFromApi = (lang, project, key, id, adminMode, api, token) => {
+    const base = api || baseURL
+    const apiConfig = {
+      baseURL: base,
+      headers: {Authorization: `Bearer ${token}`}
+    };
+    fetchTemplate(id, apiConfig).then((response) => {
         let rb;
         if (response.data) {
             const report = response.data.report;
             const reportBroOptions = {
-                reportServerUrl: `${baseURL}/report/run`,
+                reportServerUrl: `${base}/report/run`,
                 reportServerHeaders: {Authorization: `Bearer ${token}`},
                 menuShowButtonLabels: true,
                 adminMode,
@@ -32,7 +37,7 @@ const loadFromApi = (lang, project, key, id, adminMode, token) => {
                     saveTemplate({
                         id: id,
                         report: rb.getReport()
-                    }, {Authorization: `Bearer ${token}`}).then((response) => {
+                    }, apiConfig).then((response) => {
                         if (response.data) {
                             alert(response.data.message);
                             return response.data;
@@ -97,8 +102,9 @@ const loadFromStorage = (lang) => {
     const lang = url.searchParams.get('lang');
     const token = url.searchParams.get('token');
     const adminMode = url.searchParams.get('mode') === 'admin';
+    const api = url.searchParams.get('api');
     if (project && (key || id)) {
-        loadFromApi(lang, project, key, id, adminMode, token);
+        loadFromApi(lang, project, key, id, adminMode, api, token);
     } else {
         loadFromStorage(lang);
     }
