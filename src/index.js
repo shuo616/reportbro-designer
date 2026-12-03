@@ -12,7 +12,7 @@ const initialize = (options, report = null) => {
 };
 const emptyOptions = {styles: [], parameters: [], docElements: [], watermarks: []};
 const loadFromApi = (lang, project, key, id, adminMode, token) => {
-    fetchTemplate(id).then((response) => {
+    fetchTemplate(id, {Authorization: `Bearer ${token}`}).then((response) => {
         let rb;
         if (response.data) {
             const report = response.data.report;
@@ -32,7 +32,7 @@ const loadFromApi = (lang, project, key, id, adminMode, token) => {
                     saveTemplate({
                         id: id,
                         report: rb.getReport()
-                    }).then((response) => {
+                    }, {Authorization: `Bearer ${token}`}).then((response) => {
                         if (response.data) {
                             alert(response.data.message);
                             return response.data;
