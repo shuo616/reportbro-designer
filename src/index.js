@@ -102,7 +102,7 @@ const loadFromStorage = (lang) => {
     const lang = url.searchParams.get('lang');
     const token = url.searchParams.get('token');
     const adminMode = url.searchParams.get('mode') === 'admin';
-    const api = url.searchParams.get('api');
+    const api = decodeURIComponent(url.searchParams.get('api'));
     if (project && (key || id)) {
         loadFromApi(lang, project, key, id, adminMode, api, token);
     } else {
